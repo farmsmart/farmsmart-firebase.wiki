@@ -53,11 +53,23 @@ Tests are written using [Jest](https://jestjs.io/) and include a coverage report
 $ npm test
 ```
 
+### Integration
+
+Integration tests can be run in two different modes, Online and Emulated. Online tests will execute and use the associated Firebase project, reading and writing content to Firestore etc. In emulated mode, these requests are captured and executed against the appropriate emulator i.e. you can write and assert content has been saved to the emulated Firestore without mocking.
+
+```bash
+$ npm run test:spec
+$ firebase emulators:exec 'npm run test:spec'
+```
+
+Integration tests require a config to be defined along with a service account key stored in `/.credentials/.service-account-key.json`. You can download a service account key from Firebase - this should never be uploaded to git.
+
 ### Conventions
 
 - Should include tests in same directory as the module
 - Should follow a `describe('My Module')` ... `it('should ...')` format
-- Must use a `.unit.test.js` suffix in the filename
+- Must use `.unit.test.js` suffix for unit tests
+- Must use `spec.js` suffix for integration tests
 
 ```
 functions/
@@ -65,9 +77,10 @@ functions/
     content/
       on_write.f.js
       on_write.unit.test.js
+      on_write.spec.js
 ```
 
-Test configuration is managed in the `jest.config.js`. By default use `npm run test` for simplified output in the console.
+Test configuration is managed in the `jest.config.js`.
 
 ### Running functions locally
 
